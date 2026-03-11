@@ -2,7 +2,7 @@ package poisson;
 
 import java.util.ArrayList;
 
-public class espece {
+public class Espece {
 
     private String nom;
     private int quantite;
@@ -16,7 +16,7 @@ public class espece {
      * constructeur de classe
      * @param nom de l'espece
      */
-    public espece(String nom) {
+    public Espece(String nom) {
         this.nom = nom;
     }
 
@@ -96,7 +96,7 @@ public class espece {
 
     public static void main(String[] args) {
         //ajout de 5 poissons dans l'espece puis calcul et affichage des attributs
-        espece e = new espece("truite");
+        Espece e = new Espece("truite");
         e.add(new Poisson("truite", 10, 1, 0.5, 10, null));
         e.add(new Poisson("truite", 12, 1.2, 0.6, 20, null));
         e.add(new Poisson("truite", 8, 0.8, 0.4, 0, null));

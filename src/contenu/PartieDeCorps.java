@@ -1,5 +1,7 @@
 package contenu;
 
+import java.util.ArrayList;
+
 /**
  * 
  * PartieDeCorps est la classe répresentant une partie du corps d'un poisson
@@ -12,29 +14,62 @@ public class PartieDeCorps {
     /**
      * Nom de la partie du corps
      */
-    String nom;
+    private String nom;
 
     /**
-     * Le taux d'infection de la partie du corps
+     * Nombre de parasite
      */
-    double tauxInfection;
+    private int nbreParasite;
 
-    /**
-     * le poids de la partie du corps
-     */
-    double poids;
+
 
     /**
      * 
      * @param nom nom de la partie 
-     * @param tauxInfection taux d'infection de la partie
-     * @param poids le poids de la partie
+     * @param nbreParasite nombre de parasite
      */
-    public PartieDeCorps(String nom, double tauxInfection, double poids) {
+    public PartieDeCorps(String nom, int nbreParasite) {
 
         this.nom = nom;
-        this.tauxInfection = tauxInfection;
-        this.poids = poids;
+        this.nbreParasite = nbreParasite;
 
     }
+
+
+    /**
+     * retourne le nom de la partie
+     * 
+     * @return nom
+     */
+    public String getName() {
+        return this.nom;
+    }
+
+    /**
+     * change le nom
+     * 
+     * @param nom
+     */
+    public void setName(String nom) {
+        this.nom = nom;
+    }
+
+
+    /**
+     * retourne le nombre de parasite
+     * @return nombre de parasite
+     */
+    public int getNbreParasite() {
+        return nbreParasite;
+    }
+
+    /**
+     * change le nbre de parasite
+     * @param nbreParasite
+     */
+    public void setNbreParasite(int nbreParasite) {
+        this.nbreParasite = nbreParasite;
+    }
+
+
 }

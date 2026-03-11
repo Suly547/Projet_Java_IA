@@ -1,7 +1,5 @@
 package contenu;
 
-import java.util.ArrayList;
-
 /**
  * 
  * PartieDeCorps est la classe répresentant une partie du corps d'un poisson

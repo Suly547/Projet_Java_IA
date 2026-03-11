@@ -35,6 +35,9 @@ public class Poisson {
         this.contenu = contenu;
     }
 
+    /**
+     * retourne les attributs sous forme d'un String
+     */
     @Override
     public String toString() {
         return "Poisson{" +
@@ -95,6 +98,10 @@ public class Poisson {
         this.contenu = contenu;
     }
 
+    /**
+     * Test de la classe
+     * @param args
+     */
     public static void main(String[] args) {
         Poisson p1 = new Poisson(null, 0, 0, 0, null, null);
         p1.setEspece("Thon");

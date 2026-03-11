@@ -1,10 +1,104 @@
 package poisson;
 
-public abstract class Poisson {
-    private String espece; //string
-    private double longueur; //cm ou mm
-    private double poids;  //grammes
-    private double taille; // cm ?
-    private Double infestation; // pourcentage float (de 0.00% a 100.00%)
-    
+import contenu.PartieDeCorps;
+
+/**
+ * classe qui represente un poisson
+ *
+ * @author Sulyvan
+ */
+public class Poisson {
+
+    private String espece;
+    private double longueur;
+    private double poids;
+    private double taille;
+    private Double infestation;
+    private PartieDeCorps[] contenu;
+
+    /**
+     * Constructeur de la classe
+     *
+     * @param espece
+     * @param longueur
+     * @param poids
+     * @param taille
+     * @param infestation
+     * @param contenu
+     */
+    public Poisson(String espece, double longueur, double poids, double taille, Double infestation, PartieDeCorps[] contenu) {
+        this.espece = espece;
+        this.longueur = longueur;
+        this.poids = poids;
+        this.taille = taille;
+        this.infestation = infestation;
+        this.contenu = contenu;
+    }
+
+    @Override
+    public String toString() {
+        return "Poisson{" +
+                "espece='" + espece + '\'' +
+                ", longueur=" + longueur +
+                ", poids=" + poids +
+                ", taille=" + taille +
+                ", infestation=" + infestation +
+                ", contenu=" + java.util.Arrays.toString(contenu) +
+                '}';
+    }
+
+    public String getEspece() {
+        return espece;
+    }
+
+    public void setEspece(String espece) {
+        this.espece = espece;
+    }
+
+    public double getLongueur() {
+        return longueur;
+    }
+
+    public void setLongueur(double longueur) {
+        this.longueur = longueur;
+    }
+
+    public double getPoids() {
+        return poids;
+    }
+
+    public void setPoids(double poids) {
+        this.poids = poids;
+    }
+
+    public double getTaille() {
+        return taille;
+    }
+
+    public void setTaille(double taille) {
+        this.taille = taille;
+    }
+
+    public Double getInfestation() {
+        return infestation;
+    }
+
+    public void setInfestation(Double infestation) {
+        this.infestation = infestation;
+    }
+
+    public PartieDeCorps[] getContenu() {
+        return contenu;
+    }
+
+    public void setContenu(PartieDeCorps[] contenu) {
+        this.contenu = contenu;
+    }
+
+    public static void main(String[] args) {
+        Poisson p1 = new Poisson(null, 0, 0, 0, null, null);
+        p1.setEspece("Thon");
+
+
+    }
 }

@@ -6,7 +6,7 @@ public class Espece {
 
     private String nom;
     private int quantite;
-    private ArrayList<Poisson> population = new ArrayList<>();
+    private ArrayList<Poisson> population;
     private double longueur;
     private double poids;
     private double taille;
@@ -18,6 +18,12 @@ public class Espece {
      */
     public Espece(String nom) {
         this.nom = nom;
+        this.quantite = 0;
+        this.population = new ArrayList<>();
+        this.longueur = 0.0;
+        this.poids = 0.0;
+        this.taille = 0.0;
+        this.infestation = 0.0;
     }
 
     /** 
@@ -97,13 +103,12 @@ public class Espece {
     public static void main(String[] args) {
         //ajout de 5 poissons dans l'espece puis calcul et affichage des attributs
         Espece e = new Espece("truite");
-        e.add(new Poisson("truite", 10, 1, 0.5, 10, null));
-        e.add(new Poisson("truite", 12, 1.2, 0.6, 20, null));
-        e.add(new Poisson("truite", 8, 0.8, 0.4, 0, null));
-        e.add(new Poisson("truite", 15, 1.5, 0.7, 100, null));
-        e.add(new Poisson("truite", 9, 0.9, 0.45, 50, null));
+        e.add(new Poisson("truite", 10.0, 1, 0.5, 10.0, null));
+        e.add(new Poisson("truite", 12.0, 1.2, 0.6, 20.0, null));
+        e.add(new Poisson("truite", 8.0, 0.8, 0.4, 1.0, null));
+        e.add(new Poisson("truite", 15.0, 1.5, 0.7, 100.0, null));
+        e.add(new Poisson("truite", 9.0, 0.9, 0.45, 50.0, null));
         e.calc();
         System.out.println(e);
     }
-
 }

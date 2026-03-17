@@ -2,14 +2,41 @@ package poisson;
 
 import java.util.ArrayList;
 
+/**
+ * Classe espece qui regroupe les donnees de tous les poissons de la même espece et fait la moyenne de leurs attributs
+ * @author Sulyvan
+ * @version 17/03
+ * 
+ */
 public class Espece {
-
+    /**
+     * nom de l'espece
+     */
     private String nom;
+    /**
+     * nombre d'individus dans cette espece
+     */
     private int quantite;
+    /**
+     * la liste des individus de l'espece
+     */
     private ArrayList<Poisson> population;
+    /**
+     * longueur moyenne de l'espece
+     */
     private double longueur;
+    /**
+     * poids moyen de l'espece
+     */
     private double poids;
+    /**
+     * taille moyenne de l'espece
+     * 
+     */
     private double taille;
+    /**
+     * pourcentage d'infestation moyen de l'espece
+     */
     private Double infestation;
 
     /**
@@ -52,6 +79,9 @@ public class Espece {
         infestation /= quantite;
     }
 
+    /**
+     * affichage des valeurs des attributs dans le terminal
+     */
     @Override
     public String toString() {
         return "espece{"
@@ -105,10 +135,12 @@ public class Espece {
         Espece e = new Espece("truite");
         e.add(new Poisson("truite", 10.0, 1, 0.5, 10.0, null));
         e.add(new Poisson("truite", 12.0, 1.2, 0.6, 20.0, null));
-        e.add(new Poisson("truite", 8.0, 0.8, 0.4, 1.0, null));
+        e.add(new Poisson("truite", 8.0, 0.8, 0.4, 0.0, null));
         e.add(new Poisson("truite", 15.0, 1.5, 0.7, 100.0, null));
         e.add(new Poisson("truite", 9.0, 0.9, 0.45, 50.0, null));
+        // calcul des attributs de la classe espece avec les donnees des poissons de l'espece
         e.calc();
+        // affichage
         System.out.println(e);
     }
 }

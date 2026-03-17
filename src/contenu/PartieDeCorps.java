@@ -76,6 +76,4 @@ public class PartieDeCorps {
         System.out.println(pdc.nbreParasite);
         System.out.println(pdc.nom);
     }
-
-
 }

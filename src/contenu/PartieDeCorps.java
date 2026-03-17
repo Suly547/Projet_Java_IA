@@ -69,5 +69,13 @@ public class PartieDeCorps {
         this.nbreParasite = nbreParasite;
     }
 
+    public static void main(String[] args) {
+        // intanciation de la classe
+        PartieDeCorps pdc = new PartieDeCorps("cerveau", 500);
+        // affichage des attributs
+        System.out.println(pdc.nbreParasite);
+        System.out.println(pdc.nom);
+    }
+
 
 }

@@ -103,9 +103,11 @@ public class Poisson {
      * @param args
      */
     public static void main(String[] args) {
+        // creation de l'objet poisson p1
         Poisson p1 = new Poisson(null, 0, 0, 0, null, null);
+        // definition de l'espece de poisson
         p1.setEspece("Thon");
-
-
+        // affichage console du poisson
+        System.out.println(p1);
     }
 }

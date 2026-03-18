@@ -34,25 +34,20 @@ public class Espece {
     private double poids;
     /**
      * taille moyenne de l'espece
-     *
      */
     private double taille;
     /**
      * pourcentage d'infestation moyen de l'espece
      */
-    private Double infestation;
+    private Double abondance;
     /**
      * pourcentage de poisson infesté
      */
     private double prevalence;
     /**
-     * nombre de vers en moyenne par poisson
-     */
-    private int abondance;
-    /**
      * nombre de vers en moyenne par poisson infecté
      */
-    private int intensite;
+    private double intensite;
 
     /**
      * constructeur de classe
@@ -66,7 +61,9 @@ public class Espece {
         this.longueur = 0.0;
         this.poids = 0.0;
         this.taille = 0.0;
-        this.infestation = 0.0;
+        this.prevalence = 0.0;
+        this.abondance = 0.0;
+        this.intensite = 0.0;
     }
 
     /**
@@ -83,17 +80,23 @@ public class Espece {
      *
      */
     public void calc() {
+        int nbInfecte = 0;
         quantite = population.size();
         for (Poisson p : population) {
             longueur += p.getLongueur();
             poids += p.getPoids();
             taille += p.getTaille();
-            infestation += p.getInfestation();
+            abondance += p.getInfestation();
+            if (p.isInfected()) {
+                nbInfecte++;
+            }
         }
         longueur /= quantite;
         poids /= quantite;
         taille /= quantite;
-        infestation /= quantite;
+        prevalence = (double)nbInfecte/quantite;
+        intensite = abondance/(double)nbInfecte;
+        abondance /= quantite;
     }
 
     /**
@@ -107,7 +110,7 @@ public class Espece {
                 + ", longueur=" + longueur
                 + ", poids=" + poids
                 + ", taille=" + taille
-                + ", infestation=" + infestation
+                + ", infestation=" + abondance
                 + '}';
     }
 
@@ -143,19 +146,15 @@ public class Espece {
         return taille;
     }
 
-    public Double getInfestation() {
-        return infestation;
-    }
-
     public double getPrevalence() {
         return prevalence;
     }
 
-    public int getAbondance() {
+    public Double getAbondance() {
         return abondance;
     }
 
-    public int getIntensite() {
+    public double getIntensite() {
         return intensite;
     }
 

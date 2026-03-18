@@ -8,12 +8,29 @@ import contenu.PartieDeCorps;
  * @author Sulyvan
  */
 public class Poisson {
-
+    /**
+     * nom de l'espece
+     */
     private String espece;
+    /**
+     * longueur du poisson
+     */
     private double longueur;
+    /**
+     * poids du poisson
+     */
     private double poids;
+    /**
+     * taille du poisson
+     */
     private double taille;
+    /**
+     * pourcentage d'infestation du poisson
+     */
     private Double infestation;
+    /**
+     * les parties du poisson étudié
+     */
     private PartieDeCorps[] contenu;
 
     /**

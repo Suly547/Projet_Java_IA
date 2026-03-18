@@ -27,7 +27,9 @@ public class PartieDeCorps {
      * @param nbreParasite nombre de parasite
      */
     public PartieDeCorps(String nom, int nbreParasite) {
-
+        if (nbreParasite < 0) {
+            throw new IllegalArgumentException("Le nombre de parasites ne peut pas être négatif");
+        }
         this.nom = nom;
         this.nbreParasite = nbreParasite;
 
@@ -66,12 +68,15 @@ public class PartieDeCorps {
      * @param nbreParasite
      */
     public void setNbreParasite(int nbreParasite) {
+        if (nbreParasite < 0) {
+            throw new IllegalArgumentException("Le nombre de parasites ne peut pas être négatif");
+        }
         this.nbreParasite = nbreParasite;
     }
 
     public static void main(String[] args) {
         // intanciation de la classe
-        PartieDeCorps pdc = new PartieDeCorps("cerveau", 500);
+        PartieDeCorps pdc = new PartieDeCorps("cerveau", -500);
         // affichage des attributs
         System.out.println(pdc.nbreParasite);
         System.out.println(pdc.nom);

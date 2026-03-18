@@ -1,12 +1,9 @@
 package tool;
 
+import java.io.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
-import poisson.Espece;
-
-import java.io.*;
 
 /**
  * 
@@ -145,7 +142,7 @@ public void PrintFirst(int n) {
 
 
 public static void main(String[] args) {
-    ReadCSV r = new ReadCSV("main/Data/campagne/mackerel.97442.csv",";");
+    ReadCSV r = new ReadCSV("SAE/Data/campagne/mackerel.97442.csv",";");
     r.PrintConsole();
     r.Read();
     System.out.println("les 5ères lignes du tableau : ");

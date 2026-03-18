@@ -6,7 +6,7 @@ import java.util.ArrayList;
  * Classe espece qui regroupe les donnees de tous les poissons de la même espece
  * et fait la moyenne de leurs attributs
  *
- * @author Sulyvan
+ * @author Sulyvan, Maxence
  * @version 17/03
  *
  */

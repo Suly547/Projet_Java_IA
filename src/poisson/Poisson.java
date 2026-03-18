@@ -44,6 +44,18 @@ public class Poisson {
      * @param contenu
      */
     public Poisson(String espece, double longueur, double poids, double taille, Double infestation, PartieDeCorps[] contenu) {
+        if (longueur < 0) {
+            throw new IllegalArgumentException("La longueur ne peut pas être négative");
+        }
+        if (poids < 0) {
+            throw new IllegalArgumentException("Le poids ne peut pas être négatif");
+        }
+        if (taille < 0) {
+            throw new IllegalArgumentException("La taille ne peut pas être négative");
+        }
+        if (infestation != null && infestation < 0) {
+            throw new IllegalArgumentException("L'infestation ne peut pas être négative");
+        }
         this.espece = espece;
         this.longueur = longueur;
         this.poids = poids;
@@ -58,8 +70,6 @@ public class Poisson {
     public boolean isInfected(){
         return this.infestation>0;
     }
-
-
 
     /**
      * retourne les attributs sous forme d'un String
@@ -89,6 +99,9 @@ public class Poisson {
     }
 
     public void setLongueur(double longueur) {
+        if (longueur < 0) {
+            throw new IllegalArgumentException("La longueur ne peut pas être négative");
+        }
         this.longueur = longueur;
     }
 
@@ -97,6 +110,9 @@ public class Poisson {
     }
 
     public void setPoids(double poids) {
+        if (poids < 0) {
+            throw new IllegalArgumentException("Le poids ne peut pas être négatif");
+        }
         this.poids = poids;
     }
 
@@ -105,6 +121,9 @@ public class Poisson {
     }
 
     public void setTaille(double taille) {
+        if (taille < 0) {
+            throw new IllegalArgumentException("La taille ne peut pas être négative");
+        }
         this.taille = taille;
     }
 
@@ -113,6 +132,9 @@ public class Poisson {
     }
 
     public void setInfestation(Double infestation) {
+        if (infestation != null && infestation < 0) {
+            throw new IllegalArgumentException("L'infestation ne peut pas être négative");
+        }
         this.infestation = infestation;
     }
 

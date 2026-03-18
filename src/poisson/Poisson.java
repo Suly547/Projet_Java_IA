@@ -36,6 +36,15 @@ public class Poisson {
     }
 
     /**
+     * retourne si le poisson est contaminé ou non
+     */
+    public boolean isInfected(){
+        return this.infestation>0;
+    }
+
+
+
+    /**
      * retourne les attributs sous forme d'un String
      */
     @Override

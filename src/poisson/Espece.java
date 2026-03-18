@@ -3,12 +3,15 @@ package poisson;
 import java.util.ArrayList;
 
 /**
- * Classe espece qui regroupe les donnees de tous les poissons de la même espece et fait la moyenne de leurs attributs
+ * Classe espece qui regroupe les donnees de tous les poissons de la même espece
+ * et fait la moyenne de leurs attributs
+ *
  * @author Sulyvan
  * @version 17/03
- * 
+ *
  */
 public class Espece {
+
     /**
      * nom de l'espece
      */
@@ -31,16 +34,29 @@ public class Espece {
     private double poids;
     /**
      * taille moyenne de l'espece
-     * 
+     *
      */
     private double taille;
     /**
      * pourcentage d'infestation moyen de l'espece
      */
     private Double infestation;
+    /**
+     * pourcentage de poisson infesté
+     */
+    private double prevalence;
+    /**
+     * nombre de vers en moyenne par poisson
+     */
+    private int abondance;
+    /**
+     * nombre de vers en moyenne par poisson infecté
+     */
+    private int intensite;
 
     /**
      * constructeur de classe
+     *
      * @param nom de l'espece
      */
     public Espece(String nom) {
@@ -53,7 +69,7 @@ public class Espece {
         this.infestation = 0.0;
     }
 
-    /** 
+    /**
      * @param p l'objet poisson a ajouter a la liste
      */
     public void add(Poisson p) {
@@ -62,8 +78,9 @@ public class Espece {
 
     /**
      * calcul des attributs de l'espece a partir de la population de poissons
+     *
      * @author Sulyvan
-     * 
+     *
      */
     public void calc() {
         quantite = population.size();
@@ -128,6 +145,18 @@ public class Espece {
 
     public Double getInfestation() {
         return infestation;
+    }
+
+    public double getPrevalence() {
+        return prevalence;
+    }
+
+    public int getAbondance() {
+        return abondance;
+    }
+
+    public int getIntensite() {
+        return intensite;
     }
 
     public static void main(String[] args) {

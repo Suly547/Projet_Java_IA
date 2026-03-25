@@ -4,6 +4,8 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import exceptions.*;
+import poisson.*;
 
 /**
  *
@@ -11,8 +13,8 @@ import java.util.List;
  * une Espece à partir de fichier CSV
  *
  * @author Maxence
- * @version 18/03
- *
+ * @version 25/03
+ *  
  */
 public class ReadCSV {
 
@@ -86,46 +88,22 @@ public class ReadCSV {
 
     }
 
-    /*
-Read permet d'afficher dans la console le .csv
-     */
-    public void PrintConsole() {
-        String line;
-
-        try {
-            reader = new BufferedReader(new FileReader(file));
-            line = reader.readLine();
-            while (line != null) {
-
-                String[] row = line.split(separateur);
-
-                lines.add(Arrays.asList(row));
-
-                for (String index : row) {
-                    System.out.printf("%-10s", index);
-                }
-
-                line = reader.readLine();
-
-            }
-
-            reader.close();
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-    }
 
     /**
      * Convertis le .csv en double tableau
      */
-    public void Read() {
+    public void Read() throws ExceptionCSVDonneesManquantes, IOException {
         String line;
 
         try {
             reader = new BufferedReader(new FileReader(file));
             line = reader.readLine();
+
+            //si le ficher n'a pas de 1ère ligne
+            if (line == null) {
+                throw new ExceptionCSVDonneesManquantes();
+            }
+
             while (line != null) {
 
                 String[] row = line.split(separateur);
@@ -135,12 +113,14 @@ Read permet d'afficher dans la console le .csv
                 line = reader.readLine();
 
             }
+            
 
+        }finally {
+           
+            //on met reader.close() ici, comme ça meme si on a une erreur, on fermera reader
             reader.close();
 
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        } 
 
     }
 
@@ -149,7 +129,12 @@ Read permet d'afficher dans la console le .csv
      *
      * @param n c'est le nombre de 1ères lignes affichés
      */
-    public void PrintFirst(int n) {
+    public void Head(int n) {
+
+        if(n > lines.size()) {
+            System.out.println("Erreur, index en dehors du tableau");
+            return;
+        }
 
         for (int i = 0; i < n; i++) {
 
@@ -158,31 +143,153 @@ Read permet d'afficher dans la console le .csv
 
     }
 
-    /**
-     * supprime la colonne avec le parametre/mot s
-     *
-     * @param s c'est la colonne a supprimé
+    /** supprime la colonne qui a le meme nom que le parametre
+     * @param nom c'est le nom de la colonne qu'on souhaite suppr
      */
-    public void SupprColonne(String s) {
+    public void SupprColonne(String nom) {
 
-        List<List<String>> newLines = new ArrayList<>();
+    // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    // !!!faire erreur si colonne introuvable!!!
+    // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-        int indexS = lines.get(0).indexOf(s);
 
-        for (List<String> line : lines) { //pour chaque lignes 
+    int i = lines.get(0).indexOf(nom); //on trouve l'index de la colonne à suppr
 
-        }
+    if(i == -1) {
+        System.out.println("Colonne introuvable");
+        return;
+    }
+
+    // on crée un nouveau tableau qui remplacera l'ancien
+    List<List<String>> newLines = new ArrayList<>();
+
+    for (List<String> line : lines) {
+
+        List<String> newLine = new ArrayList<>(line); //on récupère une ligne 
+
+        newLine.remove(i); //on enleve la valeur indésirable de la ligne
+
+        newLines.add(newLine); // on rajoute la ligne modifé dans le nouveau tableau
 
     }
 
+    this.lines = newLines;
+
+    }  
+
+    /**
+     * 
+     * change le nom le nom d'un parametre dans le tableau
+     * 
+     * @param oldNom ancien nom
+     * @param newNom nouveau nom
+     */
+    public void RenommerColonne(String oldNom, String newNom) {
+
+        int i = lines.get(0).indexOf(oldNom); //on trouve l'index de la colonne à modifié
+
+        //on prend la 1ère ligne 
+        // on change le nom où il y a l'index
+        lines.get(0).set(i, newNom); 
+
+
+    }
+
+    /**
+     * 
+     * Supprime toutes les colonnes SAUF ceux qui sont dans la liste des noms à garder
+     * 
+     * @param noms
+     */
+    public void SupprColonnesSaufListe(ArrayList<String> noms) {
+
+        List<String> parametres = new ArrayList<>(lines.get(0));
+    
+        //contient les noms de colonne à suppr
+        List<String> ListeColonnesSuppr = new ArrayList<>();
+
+        for (String parametre : parametres) {
+
+            //si on a le parametre n'est pas dans la liste
+            if (!noms.contains(parametre)) { 
+
+                ListeColonnesSuppr.add(parametre);
+
+            }
+    }
+
+        // On supprime chaque colonne qui est dans la liste des colonnes à suppr
+        for (String colonne : ListeColonnesSuppr) {
+            SupprColonne(colonne);
+    }
+    }
+
+    /**
+     * créer un poisson pour une ligne (avec son indice)
+     * 
+     * @param i indice de la ligne à transformer en objet Poisson
+     */
+    public Poisson createPoissson(int i) {
+
+        Poisson p = new Poisson(null, -1, -1, -1, null, null);
+
+       int iLongueur = lines.get(0).indexOf("Longueur");
+        String vLongueur = lines.get(i).get(iLongueur);
+
+        int iPoids = lines.get(0).indexOf("Poids");
+        String vPoids = lines.get(i).get(iPoids);
+
+        p.setLongueur( Double.parseDouble(vLongueur) );  //transforme le String en Double et l'implemente dans le poisson
+        p.setPoids( Double.parseDouble(vPoids) );  //transforme le String en Double et l'implemente dans le poisson
+
+
+        return p;
+
+    };
+    
+
+    
+    
+
+    
+
     public static void main(String[] args) {
+
         ReadCSV r = new ReadCSV("main/Data/campagne/mackerel.97442.csv", ";");
-        r.PrintConsole();
-        r.Read();
-        System.out.println("les 5ères lignes du tableau : ");
-        r.PrintFirst(1);
+
+        try {r.Read();
+
+        }  catch (ExceptionCSVDonneesManquantes e) {
+            System.err.println(e.getMessage());
+            e.printStackTrace();
+
+        } catch (IOException e) {
+            System.err.println(e.getMessage());
+            e.printStackTrace();
+        }
+
+
+
+        System.out.println("les 3ières lignes du tableau : ");
+        r.Head(3);
+
+        System.out.println();
+        System.out.println("les 3ières lignes du tableau sans la colonne Station : ");
         r.SupprColonne("Station");
-        r.PrintFirst(1);
+        r.Head(3);
+
+        System.out.println();
+        System.out.println("les 3ières lignes du tableau avec Depth en Profondeur : ");
+        r.RenommerColonne("Depth", "Profondeur");
+        r.Head(3);
+
+        System.out.println();
+        System.out.println("les 3ières lignes du tableau avec seulement Profondeur et Latitude : ");
+        ArrayList<String> parametres = new ArrayList<>();
+        parametres.add("Profondeur");
+        parametres.add("Latitude");
+        r.SupprColonnesSaufListe(parametres);
+        r.Head(3);
     }
 
 }

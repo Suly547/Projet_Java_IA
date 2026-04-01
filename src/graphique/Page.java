@@ -106,7 +106,6 @@ public class Page extends JFrame{
 
     }
 
-
     /**
      * test de classe, affiche une page avec un titre
      * @param args

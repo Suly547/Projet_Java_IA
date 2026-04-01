@@ -152,7 +152,7 @@ public class Poisson {
      */
     public static void main(String[] args) {
         // creation de l'objet poisson p1
-        Poisson p1 = new Poisson(null, 0, 0, 0, null, null);
+        Poisson p1 = new Poisson(null, 0, 0, 0, 0.0, new PartieDeCorps[0]);
         // definition de l'espece de poisson
         p1.setEspece("Thon");
         // affichage console du poisson

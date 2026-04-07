@@ -9,7 +9,7 @@ import poisson.*;
 
 /**
  *
- * Classe ReadCSV va nous permettre de créer et d'implementer des Poisson dans
+ * Classe ReadCSV va nous permettre de créer un tableau à partir d'un csv
  * une Espece à partir de fichier CSV
  *
  * @author Maxence

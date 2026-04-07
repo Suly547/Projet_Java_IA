@@ -104,11 +104,22 @@ public class ReadCSV {
                 throw new ExceptionCSVDonneesManquantes();
             }
 
+            String[] header = line.split(separateur, -1);
+            int nbColonnes = header.length;
+
             while (line != null) {
 
-                String[] row = line.split(separateur);
+                String[] row = line.split(separateur, -1);
 
-                lines.add(Arrays.asList(row)); //on stock la ligne dans le double tableau
+                //si il manque des colonnes, on considère la ligne invalide
+                if (row.length == nbColonnes) {
+
+                    for(int i = 0; i < nbColonnes; i++) {
+                        if(row[i] == "") row[i] = "-1";
+                    }
+
+                    lines.add(Arrays.asList(row)); //on stock la ligne dans le double tableau
+                }
 
                 line = reader.readLine();
 
@@ -224,28 +235,7 @@ public class ReadCSV {
     }
     }
 
-    /**
-     * créer un poisson pour une ligne (avec son indice)
-     * 
-     * @param i indice de la ligne à transformer en objet Poisson
-     */
-    public Poisson createPoissson(int i) {
 
-        Poisson p = new Poisson(null, -1, -1, -1, null, null);
-
-       int iLongueur = lines.get(0).indexOf("Longueur");
-        String vLongueur = lines.get(i).get(iLongueur);
-
-        int iPoids = lines.get(0).indexOf("Poids");
-        String vPoids = lines.get(i).get(iPoids);
-
-        p.setLongueur( Double.parseDouble(vLongueur) );  //transforme le String en Double et l'implemente dans le poisson
-        p.setPoids( Double.parseDouble(vPoids) );  //transforme le String en Double et l'implemente dans le poisson
-
-
-        return p;
-
-    };
     
 
     
@@ -255,7 +245,7 @@ public class ReadCSV {
 
     public static void main(String[] args) {
 
-        ReadCSV r = new ReadCSV("main/Data/campagne/mackerel.97442.csv", ";");
+        ReadCSV r = new ReadCSV("Data/campagne/mackerel.97442.csv", ";");
 
         try {r.Read();
 
@@ -290,6 +280,23 @@ public class ReadCSV {
         parametres.add("Latitude");
         r.SupprColonnesSaufListe(parametres);
         r.Head(3);
+
+        System.out.println();
+        ReadCSV r2 = new ReadCSV("Data/combine/ParasitesPeru2021.csv", ",");
+
+        try {r2.Read();
+
+        }  catch (ExceptionCSVDonneesManquantes e) {
+            System.err.println(e.getMessage());
+            e.printStackTrace();
+
+        } catch (IOException e) {
+            System.err.println(e.getMessage());
+            e.printStackTrace();
+        }
+
+        System.out.println("les 3ières lignes du tableau : ");
+        r2.Head(3);
     }
 
 }

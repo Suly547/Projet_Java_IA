@@ -74,6 +74,11 @@ public class PartieDeCorps {
         this.nbreParasite = nbreParasite;
     }
 
+    @Override
+    public String toString() {
+        return getName() + " : " + getNbreParasite();
+    }
+
     public static void main(String[] args) {
         // intanciation de la classe
         PartieDeCorps pdc = new PartieDeCorps("cerveau", -500);

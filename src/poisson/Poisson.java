@@ -44,6 +44,7 @@ public class Poisson {
      * @param contenu
      */
     public Poisson(String espece, double longueur, double poids, double taille, Double infestation, PartieDeCorps[] contenu) {
+        /* 
         if (longueur < 0) {
             throw new IllegalArgumentException("La longueur ne peut pas être négative");
         }
@@ -56,6 +57,7 @@ public class Poisson {
         if (infestation != null && infestation < 0) {
             throw new IllegalArgumentException("L'infestation ne peut pas être négative");
         }
+        */
         this.espece = espece;
         this.longueur = longueur;
         this.poids = poids;

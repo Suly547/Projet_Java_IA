@@ -71,6 +71,7 @@ public class Espece {
      */
     public void add(Poisson p) {
         population.add(p);
+        this.quantite++;
     }
 
     /**

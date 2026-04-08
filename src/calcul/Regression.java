@@ -1,7 +1,6 @@
 package calcul;
 
-import poisson.Espece;
-import poisson.Poisson;
+import poisson.*;
 
 /**
  * @author Sulyvan
@@ -56,14 +55,14 @@ public class Regression{
     }
 
     public static void main(String[] args) {
-        Espece e = new Espece("Tilápia");
-        e.add(new Poisson(null, 0, 0, 10, 2.0, null));
-        e.add(new Poisson(null, 0, 0, 20, 4.0, null));
+        Espece e = new Espece("nemo");
+        e.add(new Poisson(e.getNom(), 1, 1, 1, 2.0, null));
+        e.add(new Poisson(e.getNom(), 1, 1, 2, 4.0, null));/* 
         e.add(new Poisson(null, 0, 0, 30, 7.0, null));
         e.add(new Poisson(null, 0, 0, 40, 11.0, null));
-        e.add(new Poisson(null, 0, 0, 50, 16.0, null));
+        e.add(new Poisson(null, 0, 0, 50, 16.0, null));*/
         Regression r = new Regression(e); // calcule a et b sur une espece avec au moins un poisson
         System.out.println(r); // affiche l'equation y = ax + b
-        System.out.println(r.calc(50)); // donne le resulatat de a *50 +b
+        System.out.println(r.calc(3)); // donne le resulatat de a *50 +b
     }
 }

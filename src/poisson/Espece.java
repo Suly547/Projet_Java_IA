@@ -158,6 +158,34 @@ public class Espece {
         return intensite;
     }
 
+    public void setQuantite(int quantite) {
+    this.quantite = quantite;
+}
+
+public void setLongueur(double longueur) {
+    this.longueur = longueur;
+}
+
+public void setPoids(double poids) {
+    this.poids = poids;
+}
+
+public void setTaille(double taille) {
+    this.taille = taille;
+}
+
+public void setPrevalence(double prevalence) {
+    this.prevalence = prevalence;
+}
+
+public void setAbondance(double abondance) {
+    this.abondance = abondance;
+}
+
+public void setIntensite(double intensite) {
+    this.intensite = intensite;
+}
+
     public static void main(String[] args) {
         //ajout de 5 poissons dans l'espece puis calcul et affichage des attributs
         Espece e = new Espece("truite");

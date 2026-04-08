@@ -114,16 +114,43 @@ public class ReadCSV {
                 //si il manque des colonnes, on considère la ligne invalide
                 if (row.length == nbColonnes) {
 
+                    //verification des données
                     for(int i = 0; i < nbColonnes; i++) {
-                        if(row[i] == "") row[i] = "-1";
+                        
+                        //vide
+                        if (row[i].equals("")) {
+                            row[i] = "-1";
+                            
+                        }
+ 
+                        //point
+                        String cellule = row[i].trim().replace(",", ".");
+ 
+                        //negative
+                        try {
+                            double val = Double.parseDouble(cellule);
+                            
+                            if (val < 0) {
+                                row[i] = "-1";
+                            } else {
+                                row[i] = cellule;
+                            }
+
+                        } catch (NumberFormatException e) {
+                            //pas numérique
+                            row[i] = cellule;
+                        }
+                    
+
                     }
 
                     lines.add(Arrays.asList(row)); //on stock la ligne dans le double tableau
                 }
+            
 
                 line = reader.readLine();
 
-            }
+        }
             
 
         }finally {

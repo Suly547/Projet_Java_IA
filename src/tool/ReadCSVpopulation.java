@@ -6,6 +6,7 @@ import java.util.*;
 import poisson.*;
 import contenu.PartieDeCorps;
 import exceptions.ExceptionCSVDonneesManquantes;
+import tool.NettoyageCSV;
 
 /**
  *
@@ -35,6 +36,22 @@ public class ReadCSVpopulation extends ReadCSV {
         this.populations = new LinkedHashMap<>();
     }
 
+    public void nettoyer() {
+
+        NettoyageCSV n = new NettoyageCSV(lines);
+
+        for (String espece : populations.keySet()) {
+            for (String parametre : populations.get(espece).keySet()) {
+ 
+                List<String> valeurs = populations.get(espece).get(parametre);
+ 
+                n.retirerAberrantesIQR(valeurs);
+ 
+                n.completerParMoyenne(valeurs);
+            }
+        }
+    }
+
     /**
      * crée la population avec chaque ligne qui donne le nom de l'espece et le parametre
      */
@@ -58,18 +75,104 @@ public class ReadCSVpopulation extends ReadCSV {
                 resultats.add(row.get(j));
             }
 
-            //on crée un Map avec un parametre (String)
-            Map<String, List<String>> populations = new LinkedHashMap<>();
+            //si c'est une nouvelle espece, on crée un nouveau map
+            populations.putIfAbsent(espece, new LinkedHashMap<>());
+
+            //on crée un Map avec un parametre (String) et on le rajoute à son espece
+            populations.get(espece).put(parametre, resultats);
 
 
             
         }
+    }
+
+    //renome le nom d'un parametre
+    public void RenommerParametre(String oldNom, String newNom) {
+ 
+        for (String espece : populations.keySet()) {
+            Map<String, List<String>> params = populations.get(espece);
+ 
+            if (params.containsKey(oldNom)) {
+  
+                List<String> valeurs = params.remove(oldNom);
+                params.put(newNom, valeurs);
+
+            }
+        }
+    }
+
+        //fonction qui créer les especes
+            public List<Espece> createEspeces() {
+ 
+        NettoyageCSV n = new NettoyageCSV(lines);
+        List<Espece> resultat = new ArrayList<>();
+ 
+ 
+        int nbColonnes = ligne1.size() - 2; 
+ 
+        for (String nomEspece : populations.keySet()) {
+            Map<String, List<String>> params = populations.get(nomEspece);
+ 
+            for (int col = 0; col < nbColonnes; col++) {
+ 
+                String annee = ligne1.get(col + 2); 
+      
+ 
+                Espece e = new Espece(nomEspece + "_" + annee);
+ 
+                e.setQuantite  (parseIntCol   (n,params,"N", col));
+                e.setLongueur  (parseDoubleCol(n, params,"Longueur moyenne (cm)", col));
+                e.setPoids     (parseDoubleCol(n, params,"Poids moyen (g)", col));
+                e.setPrevalence(parseDoubleCol(n, params, "Prévalence (%)", col));
+                e.setAbondance (parseDoubleCol(n, params, "Abondance moyenne", col));
+                e.setIntensite (parseDoubleCol(n, params, "Intensité moyenne", col));
+ 
+                resultat.add(e);
+                System.out.println(e);
+            }
+        }
+ 
+        return resultat;
+    }
+
+ 
+    private double parseDoubleCol(NettoyageCSV n, Map<String, List<String>> params,
+                                  String parametre, int col) {
+        List<String> vals = params.get(parametre);
+        if (vals == null || col >= vals.size()) return -1;
+        String v = vals.get(col);
+        if (n.estManquante(v)) return -1;
+        try { return Double.parseDouble(v.trim()); }
+        catch (NumberFormatException e) { return -1; }
+    }
+ 
+    private int parseIntCol(NettoyageCSV n, Map<String, List<String>> params,String parametre, int col) {
+        return (int) Math.round(parseDoubleCol(n, params, parametre, col));
+    }
+ 
+
 
         
 
-        
-
+    public static void main(String[] args) {
+ 
+        ReadCSVpopulation pop = new ReadCSVpopulation(
+                "Data/test/peruReduitAvecErreur.csv", ",");
+ 
+        try {
+            pop.create();
+        } catch (ExceptionCSVDonneesManquantes e) {
+            System.err.println(e.getMessage()); return;
+        } catch (IOException e) {
+            System.err.println(e.getMessage()); return;
+        }
+ 
+        pop.nettoyer();
+ 
+        List<Espece> especes = pop.createEspeces();
     }
 
 }
+
+
     

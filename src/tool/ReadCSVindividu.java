@@ -1,11 +1,21 @@
 package tool;
  
+import tool.NettoyageCSV;
 import java.io.*;
 import java.nio.file.SecureDirectoryStream;
 import java.util.*;
 import poisson.*;
 import contenu.PartieDeCorps;
 import exceptions.ExceptionCSVDonneesManquantes;
+
+/**
+ *
+ * Classe ReadCSVIndividu va nous permettre de créer et d'implementer des Poisson 
+ *
+ * @author Maxence
+ * @version 07/04
+ *  
+ */
 
 public class ReadCSVindividu extends ReadCSV {
     
@@ -19,6 +29,29 @@ public class ReadCSVindividu extends ReadCSV {
         super(file, separateur);
         this.partieDuCorpsDansCSV = partieDuCorpsDansCSV;
         this.nomEspece = nomEspece;
+    }
+
+    /**
+     * fonction pour nettoyer le tableau des valeurs aberrantes et completer par moyenne
+     */
+    public void nettoyer() {
+        NettoyageCSV n = new NettoyageCSV(lines);
+ 
+        //on enleve
+        n.retirerAberrantesIQR("Longueur");
+        n.retirerAberrantesIQR("Poids");
+        n.retirerAberrantesIQR("Taille");
+        n.retirerAberrantesIQR("Infestation");
+        for (String partie : partieDuCorpsDansCSV) n.retirerAberrantesIQR(partie);
+ 
+        //on remplace
+        n.completerParMoyenne("Longueur");
+        n.completerParMoyenne("Poids");
+        n.completerParMoyenne("Taille");
+        n.completerParMoyenne("Infestation"); 
+
+        //on complete par la moyenne
+        for (String partie : partieDuCorpsDansCSV) n.completerParMoyenne(partie);
     }
 
     /**
@@ -94,7 +127,7 @@ public class ReadCSVindividu extends ReadCSV {
         int nbLignes = lines.size() - 1; 
         ArrayList<Poisson> poissons = new ArrayList<>(); 
         
-        for (int i = 1; i < nbLignes; i++) {
+        for (int i = 1; i < nbLignes + 1; i++) {
             Poisson p = createPoisson(i);
             System.out.println(p);
             poissons.add(p);
@@ -109,9 +142,9 @@ public class ReadCSVindividu extends ReadCSV {
     public static void main(String[] args) {
 
         List<String> cP = new ArrayList<>();
-        cP.add("Anisakis_abdominalcavity");     
+        //cP.add("Filet");     
 
-        ReadCSVindividu in = new ReadCSVindividu("Data/campagne/mackerel.97442.csv", ";", cP, "mackrel");
+        ReadCSVindividu in = new ReadCSVindividu("Data/test/donnees.csv", "\t", cP, "mackrel");
 
 
         try {in.Read();
@@ -125,7 +158,12 @@ public class ReadCSVindividu extends ReadCSV {
             e.printStackTrace();
         }
 
-        in.RenommerColonne("StandardLength", "Longueur");
+        System.out.println("test");
+
+        in.RenommerColonne("Masse(g)", "Poids");
+        in.RenommerColonne("LF(mm)", "Longueur");
+        in.RenommerColonne("LT(mm)", "Taille");
+        in.nettoyer();
         in.Head(3);
 
         Espece espece = in.createEspece();
